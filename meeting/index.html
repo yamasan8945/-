@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15日会議 資料案</title>
+<meta name="claude:search" content="社内会議の資料レイアウトを3パターン並べた見本ページ。1枚レジュメ型、横にめくるスライド型、○△×を書き込む決定シート型を、実際の議題で組んだプレビューとして比較できる。路線図のような色分けで3つの議題を区別している。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#5a5f66,#9aa1aa);--line:light-dark(#e3e5e8,#272c34);--paper:light-dark(#fff,#161a21);--desk:light-dark(#f1f2f4,#090b0f);--r:#e6261f;--b:#0a5cff;--g:#00a05a;--a:#ffb400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font:900 clamp(30px,5vw,50px)/1.1 "Noto Sans JP",sans-serif;margin:0 0 14px}
+h2{font:900 clamp(22px,3vw,30px)/1.25 "Noto Sans JP",sans-serif;margin:0 0 6px}
+h3{margin:0;font-size:17px}
+p{margin:0}
+.lead{max-width:62ch;color:var(--mut)}
+.route{display:flex;align-items:center;margin:28px 0 6px;flex-wrap:wrap;gap:0}
+.route a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;padding:6px 0}
+.route i{width:22px;height:22px;border-radius:50%;background:var(--bg);border:6px solid;flex:none}
+.route b{display:block;height:8px;width:clamp(24px,6vw,70px);margin:0 10px;border-radius:4px}
+.rec{margin-top:24px;padding:16px 18px;border:2px solid var(--ink);border-radius:12px;max-width:760px}
+.rec strong{font-weight:900}
+.desk{background:var(--desk)}
+.head{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.tag{font:800 15px Figtree,sans-serif;color:#fff;border-radius:999px;padding:3px 14px;display:inline-block;margin-bottom:8px}
+.fit{color:var(--mut);max-width:56ch}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgb(0 0 0/.08);padding:clamp(18px,4vw,44px)}
+/* A */
+.a4{max-width:760px;margin:0 auto}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.ttl h3{font:900 28px/1.1 "Noto Sans JP",sans-serif}
+.goal{margin:16px 0 8px;font-weight:700}
+.goal span{background:var(--a);color:#111;padding:1px 6px;border-radius:3px;margin-right:6px;font-size:13px}
+.stops{position:relative;margin-top:18px}
+.stop{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding-bottom:22px;position:relative}
+.stop::before{content:"";position:absolute;left:11px;top:14px;bottom:-6px;width:8px;background:var(--c)}
+.stop:last-child::before{display:none}
+.dot{width:30px;height:30px;border-radius:50%;border:7px solid var(--c);background:var(--paper);position:relative;z-index:1}
+.stop h4{margin:0 0 2px;font-size:19px;font-weight:900}
+.dec{font-size:14px;font-weight:700;color:var(--c);margin-bottom:6px}
+ul{margin:0;padding-left:1.2em}li{margin:2px 0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:4px}
+.role{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.role small{display:block;color:var(--mut);font-size:13px}
+.role b{display:block;font-size:17px}
+.nums{display:flex;flex-wrap:wrap;gap:8px 24px;margin:6px 0}
+.nums div{font:800 26px/1.1 Figtree,sans-serif}
+.nums small{display:block;font:400 13px "Noto Sans JP",sans-serif;color:var(--mut)}
+/* B */
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.sl{flex:0 0 min(100%,720px);scroll-snap-align:start;aspect-ratio:16/9;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(14px,3.5vw,36px);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sl .no{font:800 14px Figtree,sans-serif;color:var(--mut)}
+.sl h5{font:900 clamp(20px,3.4vw,32px)/1.2 "Noto Sans JP",sans-serif;margin:4px 0 auto}
+.sl .big{font:900 clamp(15px,2.3vw,21px)/1.5 "Noto Sans JP",sans-serif;margin-top:auto}
+.sl .strip{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--c)}
+.sl.cover{background:var(--ink);color:var(--bg)}
+.sl.cover h5{font-size:clamp(28px,5vw,46px)}
+.sl ul{font-size:clamp(13px,1.9vw,17px)}
+.nav{display:flex;gap:10px;margin-top:12px}
+button{font:700 15px "Noto Sans JP",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,td button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+/* C */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:light-dark(#f6f7f8,#1d222a);font-size:14px}
+td.blank{height:42px}
+td button{min-height:40px;min-width:52px;border-radius:8px;border:1px solid var(--line);font:800 20px Figtree,sans-serif;padding:0 8px}
+td button[data-v="○"]{color:var(--g);border-color:var(--g)}
+td button[data-v="△"]{color:#b07c00;border-color:var(--a)}
+td button[data-v="×"]{color:var(--r);border-color:var(--r)}
+.sec{margin:22px 0 8px;font-weight:900;display:flex;align-items:center;gap:8px;font-size:17px}
+.sec::before{content:"";width:14px;height:14px;border-radius:50%;border:4px solid var(--c)}
+.fill{border-bottom:1px solid var(--mut);display:inline-block;min-width:10em}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:14px}
+.cmp div{border-top:6px solid var(--c);padding-top:10px}
+.cmp b{font-size:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}td.blank{height:auto;min-height:30px}}
+@media(prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="band"><div class="in">
+<h1>15日会議の資料、3つの見せ方</h1>
+<p class="lead">メモの3議題（通信の決定事項・ポジション・採用）をそのまま流し込んだ見本です。議題ごとに色を固定して、どの形式でも「赤＝通信、青＝役割、緑＝採用」で迷わないようにしています。</p>
+<nav class="route" aria-label="見本へ移動">
+<a href="#a"><i style="border-color:var(--r)"></i>A 1枚レジュメ</a><b style="background:var(--r)"></b>
+<a href="#b"><i style="border-color:var(--b)"></i>B スライド</a><b style="background:var(--b)"></b>
+<a href="#c"><i style="border-color:var(--g)"></i>C 決定シート</a>
+</nav>
+<p class="rec"><strong>おすすめ：A を配って、議題1だけ C の表を使う。</strong>話す内容が3つで量も多くないので、スライドより紙1枚の方が速く進みます。○△×のおさらいは表に書き込みながら進めると、その場で改善策の担当まで決まります。</p>
+</div></header>
+
+<section class="band desk" id="a"><div class="in">
+<div class="head"><div><span class="tag" style="background:var(--r)">A</span><h2>1枚レジュメ型</h2></div>
+<p class="fit">向いている：全員に配って順番に話す／会議後もそのまま決定記録になる</p></div>
+<article class="paper a4">
+<div class="ttl"><h3>15日会議</h3><span>日時・場所：　　　　</span></div>
+<p class="goal"><span>今日のゴール</span>仕組みで回る組織にする ― 部下にイレギュラーが起きず、誰でも回せる状態へ</p>
+<div class="stops">
+<div class="stop" style="--c:var(--r)"><div class="dot"></div><div>
+<h4>1. 通信の決定事項</h4><p class="dec">決めること：改善が要る施策と、改善策を出す人</p>
+<ul><li>目的：内部の整理 → 仕組みで対応できる状態にする</li>
+<li>件数を上げる施策（枝の部分）を ○・△・× でおさらい</li>
+<li>改善の余地があるものは、担当に改善策を持ってこさせる</li></ul></div></div>
+<div class="stop" style="--c:var(--b)"><div class="dot"></div><div>
+<h4>2. ポジション（役割分担）</h4><p class="dec">決めること：この3人の役割で確定するか</p>
+<div class="roles">
+<div class="role"><small>現場長</small><b>りく</b><small>渡邊</small></div>
+<div class="role"><small>全体統括</small><b>はるき</b><small>辻村／nuro・フーデリ・シール・催事</small></div>
+<div class="role"><small>社外の外回り</small><b>りひと</b><small>右腕</small></div></div></div></div>
+<div class="stop" style="--c:var(--g)"><div class="dot"></div><div>
+<h4>3. 採用について</h4><p class="dec">決めること：どの事業のチラシを、どこで配り切るか</p>
+<p style="margin-bottom:4px">仕組みで回せるようになれば、あとは人。</p>
+<div class="nums"><div>6,000枚<small>2日で配り切る</small></div><div>16,872円<small>ラクセル・フルカラー印刷 合計</small></div><div>『泥臭く』<small>チラシのタイトル</small></div></div>
+<ul><li>シールは決定済み</li></ul></div></div>
+</div></article>
+</div></section>
+
+<section class="band" id="b"><div class="in">
+<div class="head"><div><span class="tag" style="background:var(--b)">B</span><h2>スライド型</h2></div>
+<p class="fit">向いている：画面に映して全員で見る／1枚1メッセージで話を絞りたい</p></div>
+<div class="deck" id="deck" tabindex="0" aria-label="スライド見本">
+<div class="sl cover"><span class="no">15日会議</span><h5>仕組みで回る<br>組織をつくる</h5><p class="big">1 通信の決定事項　2 ポジション　3 採用</p></div>
+<div class="sl" style="--c:var(--r)"><span class="no">1 / 3　通信の決定事項</span><h5>件数を上げる施策を<br>○△×で見直す</h5><ul><li>内部を整理し、仕組みで対応できるように</li><li>改善の余地があれば、改善策を持ってきてもらう</li></ul><span class="strip"></span></div>
+<div class="sl" style="--c:var(--b)"><span class="no">2 / 3　ポジション</span><h5>3人の役割</h5><ul><li><b>りく</b>（渡邊）― 現場長</li><li><b>はるき</b>（辻村）― 全体統括：nuro・フーデリ・シール・催事</li><li><b>りひと</b>（右腕）― 社外の外回り</li></ul><span class="strip"></span></div>
+<div class="sl" style="--c:var(--g)"><span class="no">3 / 3　採用</span><h5>2日で6,000枚、<br>『泥臭く』配り切る</h5><ul><li>ラクセル フルカラー印刷 合計16,872円</li><li>決めること：どの事業のチラシを、どこで配るか（シールは決定）</li></ul><span class="strip"></span></div>
+</div>
+<div class="nav"><button id="prev" type="button">前へ</button><button id="next" type="button">次へ</button></div>
+</div></section>
+
+<section class="band desk" id="c"><div class="in">
+<div class="head"><div><span class="tag" style="background:var(--g)">C</span><h2>決定シート型</h2></div>
+<p class="fit">向いている：その場で書き込んで決める／「誰が・いつまでに」を残したい</p></div>
+<article class="paper">
+<div class="sec" style="--c:var(--r)">1. 件数を上げる施策のおさらい</div>
+<div class="scroll"><table class="stack"><thead><tr><th>施策（枝の部分）</th><th>評価</th><th>改善策</th><th>担当</th><th>期限</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="note">評価のボタンを押すと ○ → △ → × と切り替わります（見本の動き）。施策名は会議前に書き出しておく想定です。</p>
+<div class="sec" style="--c:var(--b)">2. ポジション</div>
+<div class="scroll"><table><thead><tr><th>名前</th><th>役割</th><th>持ち範囲</th><th>確定</th></tr></thead><tbody>
+<tr><td>りく（渡邊）</td><td>現場長</td><td></td><td>□</td></tr>
+<tr><td>はるき（辻村）</td><td>全体統括</td><td>nuro・フーデリ・シール・催事</td><td>□</td></tr>
+<tr><td>りひと（右腕）</td><td>社外の外回り</td><td></td><td>□</td></tr></tbody></table></div>
+<div class="sec" style="--c:var(--g)">3. 採用チラシ（6,000枚／2日・タイトル『泥臭く』）</div>
+<p>チラシの事業：<span class="fill"></span>　配布場所：<span class="fill"></span></p>
+<p style="margin-top:8px">1日目の場所・人数：<span class="fill"></span>　2日目の場所・人数：<span class="fill"></span></p>
+<p class="note">印刷：ラクセル フルカラー 合計16,872円（1枚あたり約2.8円・計算値）／シールは決定済み</p>
+</article>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>どれを選ぶか</h2>
+<div class="cmp">
+<div style="--c:var(--r)"><b>A 1枚レジュメ</b><p>準備が一番軽い。配って話すだけで、会議後は決定事項を書き足せば議事録になる。</p></div>
+<div style="--c:var(--b)"><b>B スライド</b><p>人数が多い・画面共有するときに。1枚1メッセージなので話がブレにくいが、作る手間は増える。</p></div>
+<div style="--c:var(--g)"><b>C 決定シート</b><p>「改善策を持ってこさせる」までを決めたいときに強い。担当と期限が空欄のまま終われない。</p></div>
+</div></div></section>
+
+<script>{
+const d=document.getElementById('deck');
+const go=s=>{const w=d.firstElementChild.getBoundingClientRect().width+16;d.scrollBy({left:s*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+const ex=[['（例）施策A','○'],['（例）施策B','△'],['（例）施策C','×'],['','']];
+document.getElementById('rows').innerHTML=ex.map(([n,v],i)=>`<tr><td class="blank">${n}</td><td><button type="button" id="ev${i}" data-v="${v}" aria-label="評価">${v||'－'}</button></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>`).join('');
+const seq=['○','△','×'];
+document.getElementById('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=seq[(seq.indexOf(b.dataset.v)+1)%3];b.dataset.v=v;b.textContent=v});
+}</script>
+</body></html>
